@@ -70,10 +70,6 @@ Supabase. Pushes that touch the app also compile it for the simulator.
 - The playbill and favourite houses exist in the database but have no screen
   in the app.
 
-Older notes in this repo (`QUICKSTART.md`, `RUN_NOW.md`, `OPEN_PROJECT.md`,
-`FIX_*.md`, `TROUBLESHOOTING.md`, `HANDOFF.md`) predate the move to Neon and
-describe a setup that no longer exists.
-
 ## License
 
 MIT. See `LICENSE`.
