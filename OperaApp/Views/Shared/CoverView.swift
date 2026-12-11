@@ -141,12 +141,12 @@ struct OperaCover: View {
         let unit = size.width / 300
         let centre = CGPoint(x: size.width / 2,
                              y: centred ? size.height * 0.52 : size.height * 0.43)
-        let scale = centred ? 1.35 * unit : unit
+        let scale: CGFloat = centred ? 1.35 * unit : unit
         let tiers = 3 + random.int(below: 3)
         let litTier = random.int(below: tiers)
 
         for tier in 0..<tiers {
-            let radius = (46 + Double(tier) * 17) * scale
+            let radius: CGFloat = (46.0 + CGFloat(tier) * 17.0) * scale
             var horseshoe = Path()
             horseshoe.move(to: CGPoint(x: centre.x - radius, y: centre.y + 34 * scale))
             // Sampled, not addArc: SwiftUI's arc direction flips with the
@@ -154,26 +154,29 @@ struct OperaCover: View {
             // is a bowl.
             for step in 0...48 {
                 let angle = Double.pi + Double.pi * Double(step) / 48
-                horseshoe.addLine(to: CGPoint(x: centre.x + cos(angle) * radius,
-                                              y: centre.y + sin(angle) * radius))
+                let x: CGFloat = centre.x + CGFloat(cos(angle)) * radius
+                let y: CGFloat = centre.y + CGFloat(sin(angle)) * radius
+                horseshoe.addLine(to: CGPoint(x: x, y: y))
             }
             horseshoe.addLine(to: CGPoint(x: centre.x + radius, y: centre.y + 34 * scale))
-            context.stroke(horseshoe,
-                           with: .color(palette.ink.opacity(0.85 - Double(tier) * 0.1)),
-                           lineWidth: (tier == 0 ? 2 : 1.2) * scale)
+            let strength: Double = 0.85 - Double(tier) * 0.1
+            let line: CGFloat = (tier == 0 ? 2.0 : 1.2) * scale
+            context.stroke(horseshoe, with: .color(palette.ink.opacity(strength)), lineWidth: line)
 
             let boxes = 7 + tier * 3
             let gap = random.int(below: boxes)
             for box in 0...boxes where box != gap {
                 let angle = Double.pi + Double.pi * Double(box) / Double(boxes)
                 let lit = tier == litTier && box == (gap + 3) % boxes
-                let dot = (lit ? 4 : 1.6) * scale
-                let point = CGPoint(x: centre.x + cos(angle) * (radius - 7 * scale),
-                                    y: centre.y + sin(angle) * (radius - 7 * scale))
-                context.fill(
-                    Path(ellipseIn: CGRect(x: point.x - dot, y: point.y - dot,
-                                           width: dot * 2, height: dot * 2)),
-                    with: .color(lit ? palette.accent : palette.ink.opacity(0.55)))
+                // Spelled out step by step: as one expression the type
+                // checker gives up on it.
+                let dot: CGFloat = (lit ? 4.0 : 1.6) * scale
+                let inner: CGFloat = radius - 7.0 * scale
+                let x: CGFloat = centre.x + CGFloat(cos(angle)) * inner
+                let y: CGFloat = centre.y + CGFloat(sin(angle)) * inner
+                let seat = CGRect(x: x - dot, y: y - dot, width: dot * 2, height: dot * 2)
+                let colour: Color = lit ? palette.accent : palette.ink.opacity(0.55)
+                context.fill(Path(ellipseIn: seat), with: .color(colour))
             }
         }
         context.fill(
