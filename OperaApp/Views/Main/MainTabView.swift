@@ -24,6 +24,12 @@ struct MainTabView: View {
                 }
                 .tag(AppState.TabItem.search)
             
+            PlaybillView()
+                .tabItem {
+                    Label("Playbill", systemImage: "theatermasks.fill")
+                }
+                .tag(AppState.TabItem.playbill)
+            
             ListsView()
                 .tabItem {
                     Label("Lists", systemImage: "list.bullet")

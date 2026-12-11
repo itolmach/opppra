@@ -95,10 +95,8 @@ struct OperaPreviewCard: View {
     
     var body: some View {
         HStack(spacing: 12) {
-            Rectangle()
-                .fill(Color.white.opacity(0.1))
-                .frame(width: 60, height: 60)
-                .cornerRadius(8)
+            OperaCover(opera: opera)
+                .frame(width: 54)
             
             VStack(alignment: .leading, spacing: 4) {
                 Text(opera.title)

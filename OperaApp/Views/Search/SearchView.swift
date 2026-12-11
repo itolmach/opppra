@@ -191,13 +191,17 @@ struct SearchResultRow: View {
     
     var body: some View {
         HStack(spacing: 12) {
-            // Icon based on type
-            Image(systemName: iconName)
-                .font(.title2)
-                .foregroundColor(.white)
-                .frame(width: 50, height: 50)
-                .background(Color.white.opacity(0.1))
-                .cornerRadius(8)
+            if let opera = result.opera {
+                OperaCover(opera: opera)
+                    .frame(width: 50)
+            } else {
+                Image(systemName: iconName)
+                    .font(.title2)
+                    .foregroundColor(.white)
+                    .frame(width: 50, height: 50)
+                    .background(Color.white.opacity(0.1))
+                    .cornerRadius(8)
+            }
             
             VStack(alignment: .leading, spacing: 4) {
                 Text(result.title)

@@ -34,6 +34,9 @@
 		AA0025 /* NeonClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0026 /* NeonClient.swift */; };
 		AA0026 /* OCRService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0027 /* OCRService.swift */; };
 		AA0027 /* Search.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0030 /* Search.swift */; };
+		AA0028 /* CoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0032 /* CoverView.swift */; };
+		AA0029 /* Playbill.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0033 /* Playbill.swift */; };
+		AA0030 /* PlaybillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0034 /* PlaybillView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -65,6 +68,9 @@
 		BB0026 /* NeonClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeonClient.swift; sourceTree = "<group>"; };
 		BB0027 /* OCRService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OCRService.swift; sourceTree = "<group>"; };
 		BB0030 /* Search.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Search.swift; sourceTree = "<group>"; };
+		BB0032 /* CoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoverView.swift; sourceTree = "<group>"; };
+		BB0033 /* Playbill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Playbill.swift; sourceTree = "<group>"; };
+		BB0034 /* PlaybillView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybillView.swift; sourceTree = "<group>"; };
 		BB0028 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		BB0031 /* OperaApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OperaApp.entitlements; sourceTree = "<group>"; };
 		DD0001 /* OperaApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OperaApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -129,6 +135,7 @@
 				BB0007 /* UserList.swift */,
 				BB0008 /* Recommendation.swift */,
 				BB0030 /* Search.swift */,
+				BB0033 /* Playbill.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -159,6 +166,7 @@
 				CC0017 /* Profile */,
 				CC0018 /* Settings */,
 				CC0019 /* Shared */,
+				CC0021 /* Playbill */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -252,10 +260,19 @@
 			path = Settings;
 			sourceTree = "<group>";
 		};
+		CC0021 /* Playbill */ = {
+			isa = PBXGroup;
+			children = (
+				BB0034 /* PlaybillView.swift */,
+			);
+			path = Playbill;
+			sourceTree = "<group>";
+		};
 		CC0019 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
 				BB0023 /* AddToListView.swift */,
+				BB0032 /* CoverView.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -365,6 +382,9 @@
 				AA0025 /* NeonClient.swift in Sources */,
 				AA0026 /* OCRService.swift in Sources */,
 				AA0027 /* Search.swift in Sources */,
+				AA0028 /* CoverView.swift in Sources */,
+				AA0029 /* Playbill.swift in Sources */,
+				AA0030 /* PlaybillView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

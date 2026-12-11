@@ -521,3 +521,49 @@ class APIService {
             .addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? term
     }
 }
+
+// MARK: - Opera houses and the playbill
+
+extension APIService {
+    /// Public: readable signed out.
+    func fetchHouses() async throws -> [OperaHouse] {
+        try await NeonClient.shared.get(
+            "opera_houses", query: "select=*&order=city.asc,name.asc",
+            as: [OperaHouse].self, authenticated: false)
+    }
+
+    /// What a house plays from now on, soonest first.
+    func fetchPlaybill(houseId: UUID) async throws -> [PlaybillEntry] {
+        let now = ISO8601DateFormatter().string(from: Date())
+            .addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""
+        return try await NeonClient.shared.get(
+            "playbill_entries",
+            query: "select=*&house_id=eq.\(houseId.uuidString)&starts_at=gte.\(now)"
+                + "&order=starts_at.asc&limit=500",
+            as: [PlaybillEntry].self, authenticated: false)
+    }
+
+    /// The houses the signed-in person has saved. Row level security returns
+    /// only their own rows, so no filter on the user is needed.
+    func fetchSavedHouseIds() async throws -> Set<UUID> {
+        struct Row: Decodable { let houseId: UUID }
+        let rows = try await NeonClient.shared.get(
+            "user_saved_houses", query: "select=house_id", as: [Row].self)
+        return Set(rows.map(\.houseId))
+    }
+
+    func setHouse(_ houseId: UUID, saved: Bool) async throws {
+        let userId = try await currentUserId()
+        if saved {
+            struct Row: Encodable { let userId: String; let houseId: UUID }
+            struct Saved: Decodable { let houseId: UUID }
+            _ = try await NeonClient.shared.post(
+                "user_saved_houses", body: Row(userId: userId, houseId: houseId),
+                as: [Saved].self)
+        } else {
+            try await NeonClient.shared.delete(
+                "user_saved_houses",
+                query: "user_id=eq.\(userId)&house_id=eq.\(houseId.uuidString)")
+        }
+    }
+}

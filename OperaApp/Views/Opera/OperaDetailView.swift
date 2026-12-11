@@ -119,20 +119,12 @@ struct OperaHeroView: View {
     let opera: Opera
     
     var body: some View {
-        Rectangle()
-            .fill(
-                LinearGradient(
-                    colors: [Color.purple.opacity(0.3), Color.blue.opacity(0.3)],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-            )
-            .aspectRatio(16/9, contentMode: .fit)
-            .overlay(
-                Image(systemName: "music.note.house.fill")
-                    .font(.system(size: 80))
-                    .foregroundColor(.white.opacity(0.3))
-            )
+        OperaCover(opera: opera)
+            .frame(height: 300)
+            .shadow(color: .black.opacity(0.5), radius: 16, y: 8)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 24)
+            .background(CoverPalette(year: opera.premiereYear).ground.opacity(0.25))
     }
 }
 

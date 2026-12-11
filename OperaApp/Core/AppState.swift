@@ -25,6 +25,7 @@ class AppState: ObservableObject {
         case search = 1
         case lists = 2
         case profile = 3
+        case playbill = 4
     }
     
     func navigateToOpera(_ opera: Opera) {
@@ -38,6 +39,10 @@ class AppState: ObservableObject {
             listsNavigationPath.append(opera)
         case .profile:
             profileNavigationPath.append(opera)
+        case .playbill:
+            // The playbill keeps its own navigation, so there is no shared
+            // path to push onto from here.
+            break
         }
     }
     
