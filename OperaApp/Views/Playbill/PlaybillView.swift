@@ -35,8 +35,8 @@ struct PlaybillView: View {
             .navigationDestination(for: OperaHouse.self) { house in
                 HousePlaybillView(house: house, model: model)
             }
-            .navigationDestination(for: Opera.self) { opera in
-                OperaDetailView(operaId: opera.id)
+            .navigationDestination(for: UUID.self) { operaId in
+                OperaDetailView(operaId: operaId.uuidString.lowercased())
             }
         }
         .task { await model.load(signedIn: authService.isAuthenticated) }
@@ -160,27 +160,15 @@ struct PlaybillEntryRow: View {
     }
 
     var body: some View {
-        HStack(alignment: .top, spacing: 14) {
-            VStack(spacing: 2) {
-                Text(format("d"))
-                    .font(.system(.title2, design: .serif).weight(.bold))
-                    .foregroundColor(.white)
-                Text(format("EEE").uppercased())
-                    .font(.caption2)
-                    .foregroundColor(.white.opacity(0.6))
+        HStack(alignment: .center, spacing: 14) {
+            // A performance matched to a catalogue work opens that work. The
+            // ticket link sits beside it, not inside it: a link within a
+            // link takes whichever tap it likes.
+            if let operaId = entry.operaId {
+                NavigationLink(value: operaId) { summary(cover: operaId) }
+            } else {
+                summary(cover: nil)
             }
-            .frame(width: 44)
-
-            VStack(alignment: .leading, spacing: 4) {
-                Text(entry.workTitle)
-                    .font(.system(.headline, design: .serif))
-                    .foregroundColor(.white)
-                    .multilineTextAlignment(.leading)
-                Text(format("jm"))
-                    .font(.subheadline)
-                    .foregroundColor(.white.opacity(0.7))
-            }
-            Spacer()
             if let link = entry.url.flatMap(URL.init(string:)) {
                 Link(destination: link) {
                     Image(systemName: "ticket").foregroundColor(.white.opacity(0.8))
@@ -191,6 +179,37 @@ struct PlaybillEntryRow: View {
         .padding()
         .background(Color.white.opacity(0.05))
         .cornerRadius(12)
+    }
+
+    private func summary(cover operaId: UUID?) -> some View {
+        HStack(alignment: .center, spacing: 14) {
+            VStack(spacing: 2) {
+                Text(format("d"))
+                    .font(.system(.title2, design: .serif).weight(.bold))
+                    .foregroundColor(.white)
+                Text(format("EEE").uppercased())
+                    .font(.caption2)
+                    .foregroundColor(.white.opacity(0.6))
+            }
+            .frame(width: 44)
+
+            if let operaId {
+                OperaCover(id: operaId.uuidString.lowercased(), title: entry.workTitle,
+                           composer: "", year: nil)
+                    .frame(width: 36)
+            }
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(entry.workTitle)
+                    .font(.system(.headline, design: .serif))
+                    .foregroundColor(.white)
+                    .multilineTextAlignment(.leading)
+                Text(format("jm"))
+                    .font(.subheadline)
+                    .foregroundColor(.white.opacity(0.7))
+            }
+            Spacer(minLength: 0)
+        }
     }
 }
 

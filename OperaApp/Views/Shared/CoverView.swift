@@ -73,7 +73,9 @@ struct OperaCover: View {
     let year: Int?
 
     init(id: String, title: String, composer: String, year: Int?) {
-        self.id = id
+        // Lowercased, because the same uuid arrives in either case depending
+        // on which screen it came through, and the drawing is seeded by it.
+        self.id = id.lowercased()
         self.title = title
         self.composer = composer
         self.year = year
